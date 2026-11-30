@@ -101,3 +101,11 @@ def estudio():
     if "locutor" not in session:
         return jsonify({"error": "Primero, POST /api/entrar"}), 401
     return jsonify({"locutor": session.get("locutor"), "siguiente": "Noticias del puerto, a las 13:00"})
+
+
+@app.route("/api/defensa/<int:id>/titulo")
+def probando(id):
+    for d in leer_podcasts():
+        if p["id"] == id:
+            return jsonify({"id": id, "defensa": d["defensa"]})
+        return jsonify({"error": ...}), 404
