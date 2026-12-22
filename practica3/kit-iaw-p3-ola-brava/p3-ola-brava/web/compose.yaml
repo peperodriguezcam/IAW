@@ -16,7 +16,7 @@ services:
 
   php:
     image: wordpress:7.1.4-php8.3-fpm-alpine
-    user: "1000:1000"                         # tu usuario: lo que cree WordPress será tuyo
+    user: "${MI_USUARIO:-1000:1000}"       # tu usuario (sale de .env): lo que cree WordPress será tuyo
     environment:
       PHP_INI_SCAN_DIR: ":/etc/olabrava/php"  # además de lo de siempre, PHP lee tus .ini de php/
     volumes:
@@ -38,7 +38,7 @@ services:
 
   admin:
     image: wordpress:cli-2.12.0-php8.3
-    user: "1000:1000"
+    user: "${MI_USUARIO:-1000:1000}"
     command: ["sleep", "infinity"]
     environment:
       HOME: /tmp
