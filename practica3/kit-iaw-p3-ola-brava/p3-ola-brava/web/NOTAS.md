@@ -10,5 +10,5 @@ necesarios. A parte de actualizarlo y copiarlo nosotros.
 
 # Otro gestor que valdria para otra necesidad de la escuela 12-UD7:
 Una wiki con DokuWiki para redactar sus normas y actas del campamento de verano, 
-asi pueden escribir todos y hay un historial de cambios. 
+asi, pueden escribir todos y hay un historial de cambios. 
 

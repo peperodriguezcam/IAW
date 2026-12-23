@@ -17,7 +17,8 @@ informe)                     # 👀 resuelto: cómo está la web, de un vistazo
     ;;
 
 exportar)                    # ✍️ A4 · las noticias en dos formatos: WXR (para otro WordPress) y CSV (para una hoja de cálculo)
-    echo "✘ exportar: sin hacer" >&2; exit 1
+    echo "✘ exportar: sin hacer"; wp export --dir=/trabajo/exportar --post_type=post
+    echo "Exportar CSV"; wp post list --post_type=post --post_status=publish \ --fields=ID,post_date,post_title,post_name --format=csv > noticias.csv
     ;;
 
 copia)                       # ✍️ A4 · la base de datos + wp-content, en una carpeta con la fecha; se guardan las 2 últimas
