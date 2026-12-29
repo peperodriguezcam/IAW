@@ -40,7 +40,7 @@ restaurar)                   # 👀 resuelto: la copia que se diga, o la última
     ;;
 
 *)
-    echo "Uso: $0 informe | exportar | copia | restaurar [carpeta]" >&2
+    echo "Uso: $0 informe | exportar | copia | alta | restaurar [carpeta]"; wp user create "$u" "$c" --role=monitores >&2
     exit 1
     ;;
 esac
