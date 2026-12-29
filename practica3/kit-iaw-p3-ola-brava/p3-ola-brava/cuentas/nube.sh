@@ -12,5 +12,17 @@ docker compose exec -T db mariadb -uroot -p"$BD_ROOT_CLAVE" -e "
   CREATE USER IF NOT EXISTS 'nube'@'%' IDENTIFIED BY '$NUBE_BD_CLAVE';
   GRANT ALL ON nube.* TO 'nube'@'%';"
 # ✍️ A5: instalar Nextcloud con occ, su dirección y las apps de la escuela
+source .env
+docker compose exec -T -u www-data nube php occ maintenance:install \
+  --database=mysql --database-host=db --database-name=nube \
+  --database-user=nube --database-pass="$NUBE_BD_CLAVE" \
+  --admin-user=admin --admin-pass="$NUBE_ADMIN_CLAVE"
 
+docker compose exec -u www-data nube php occ config:system:set trusted_domains 1 --value=nube.localhost:8471
+
+docker compose exec -u www-data nube php occ config:system:set overwrite.cli.url --value=https://nube.localhost:8471
+
+for a in calendar contacts deck; do
+  docker compose exec -u www-data nube php occ app:install "$a"
+done
 # ✍️ A6: Keycloak (el realm, los grupos, las personas, el cliente) y que Nextcloud se fíe de él
